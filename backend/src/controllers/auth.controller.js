@@ -2,6 +2,12 @@ const userModel = require("../models/user.model.js");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const tokenBlacklistModel = require("../models/blacklist.model.js");
+const cookieOptions = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+    maxAge: 24 * 60 * 60 * 1000
+};
 
 /**
  * @name registerUserController
@@ -55,12 +61,7 @@ async function registerUser(req, res) {
         );
 
         // 6. Store token in cookie
-        res.cookie("token", token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "strict",
-            maxAge: 24 * 60 * 60 * 1000
-        });
+       res.cookie("token", token, cookieOptions);
 
         // 7. Send response
         return res.status(201).json({
@@ -91,7 +92,8 @@ async function registerUser(req, res) {
  */
 
 async function loginUser(req,res){
-    const {email,password} = req.body;
+   try{
+      const {email,password} = req.body;
     
     const user = await userModel.findOne({email});
     if(!user){
@@ -118,7 +120,7 @@ async function loginUser(req,res){
           { expiresIn: "1d" }
         );
     
-    res.cookie("token",token);
+    res.cookie("token", token, cookieOptions);
     res.status(200).json({
         message : "User LoggedIn suceesfully",
         user : {
@@ -127,6 +129,13 @@ async function loginUser(req,res){
             email : user.email
         }
     })
+   } catch (error) {
+        console.error("Login error:", error);
+
+        return res.status(500).json({
+            message: "Internal server error"
+        });
+    }
 
 
     }
@@ -159,7 +168,11 @@ async function logoutUser(req, res) {
             }
         }
 
-        res.clearCookie("token");
+        res.clearCookie("token", {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
+        });
 
         return res.status(200).json({
             message: "User logged out successfully"

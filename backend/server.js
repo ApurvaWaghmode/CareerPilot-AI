@@ -5,10 +5,7 @@ const connectToDb = require("./src/config/database.js");
 const port = process.env.PORT || 4000;
 // const invokeGeminiAi = require("./src/services/ai.services.js")
 //const {resume, selfDescription, jobDescription} = require("./src/services/temp.js");
-const generateInterviewReport = require("./src/services/ai.services.js");
 
-
-connectToDb()
 
 // invokeGeminiAi();
 
@@ -29,12 +26,18 @@ connectToDb()
 
 //testReport();
 
-app.get("/", (req, res) => {
-    console.log("Working");
-    res.send("Hello World");
-});
 
+async function startServer() {
+    try {
+        await connectToDb();
 
-app.listen(port, () => {
-    console.log(`App is listening on port ${port}`);
-});
+        app.listen(port, () => {
+            console.log(`App is listening on port ${port}`);
+        });
+    } catch (error) {
+        console.error("Server startup failed:", error);
+        process.exit(1);
+    }
+}
+
+startServer();
