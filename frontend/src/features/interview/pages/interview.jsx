@@ -5,7 +5,7 @@ import { getInterviewReportById } from "../services/api";
 import { useAuth } from "../../auth/hooks/use.Auth";
 
 
-import "./interview.scss";
+import "./Interview.scss";
 
 const Interview = () => {
 
