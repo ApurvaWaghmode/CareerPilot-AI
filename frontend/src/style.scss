@@ -1,0 +1,340 @@
+/* =================================
+   AUTHENTICATION PAGES
+================================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+.auth-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(213, 43, 190, 0.13),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(150, 56, 201, 0.13),
+            transparent 35%
+        ),
+        #19151b;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 38px;
+
+    background: linear-gradient(
+        145deg,
+        #302430,
+        #251e27
+    );
+
+    border: 1px solid #584052;
+    border-radius: 20px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* BRAND */
+
+.auth-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    text-decoration: none;
+    margin-bottom: 35px;
+
+    img {
+        width: 42px;
+        height: 42px;
+        object-fit: contain;
+        background: transparent;
+    }
+
+    span {
+        color: #ffffff;
+        font-size: 23px;
+        font-weight: 750;
+    }
+
+    strong {
+        color: #e16acb;
+    }
+}
+
+/* HEADING */
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 30px;
+
+    > span {
+        color: #df70d1;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+
+    h1 {
+        color: #ffffff;
+        font-size: 28px;
+        margin: 10px 0;
+    }
+
+    p {
+        color: #bdb0bd;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+}
+
+/* INPUT FIELDS */
+
+.auth-card .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+
+    label {
+        color: #e6dce6;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    input {
+        width: 100%;
+        padding: 14px 15px;
+
+        background: #1d191f;
+        color: #ffffff;
+
+        border: 1px solid #514052;
+        border-radius: 10px;
+
+        outline: none;
+        font-size: 14px;
+        font-family: inherit;
+
+        transition: 0.3s;
+
+        &::placeholder {
+            color: #827582;
+        }
+
+        &:focus {
+            border-color: #d04cbd;
+            box-shadow: 0 0 0 3px rgba(208, 76, 189, 0.12);
+        }
+    }
+}
+
+/* SUBMIT BUTTON */
+
+.auth-submit {
+    width: 100%;
+    padding: 15px;
+
+    margin-top: 8px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #d52bbe,
+        #9638c9
+    );
+
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.3s;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(213, 43, 190, 0.25);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+}
+
+/* DIVIDER */
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+
+    &::before,
+    &::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #514052;
+    }
+
+    span {
+        color: #968596;
+        font-size: 11px;
+    }
+}
+
+/* FOOTER */
+
+.auth-card .auth-footer {
+    color: #bdb0bd;
+    text-align: center;
+    font-size: 13px;
+    margin: 0;
+
+    a {
+        color: #e16acb;
+        font-weight: 650;
+        text-decoration: none;
+
+        &:hover {
+            color: #f08bdd;
+        }
+    }
+}
+
+.auth-back {
+    display: block;
+    width: fit-content;
+    margin: 25px auto 0;
+
+    color: #a99aa9;
+    font-size: 12px;
+    text-decoration: none;
+
+    &:hover {
+        color: #e16acb;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+    .auth-card {
+        padding: 28px 22px;
+    }
+
+    .auth-heading h1 {
+        font-size: 24px;
+    }
+
+    .auth-brand span {
+        font-size: 21px;
+    }
+}
+
+/* CareerPilot dashboard-style logo */
+
+.auth-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-decoration: none;
+    margin-bottom: 35px;
+
+    span {
+        color: #ffffff;
+        font-size: 23px;
+        font-weight: 750;
+    }
+
+    strong {
+        color: #d36acb;
+    }
+}
+
+.auth-brand-icon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+
+    display: grid;
+    place-items: center;
+
+    background: linear-gradient(135deg, #8b008b, #c04ac0);
+    color: #ffffff;
+
+    border-radius: 13px;
+    font-size: 25px;
+    font-weight: 700;
+    font-family: Arial, sans-serif;
+
+    box-shadow: 0 4px 14px rgba(192, 74, 192, 0.2);
+}
+
+
+/* AUTHENTICATION ERROR MESSAGE */
+
+.auth-error {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 5px 0 15px;
+
+    color: #ff9999;
+    background: rgba(220, 38, 38, 0.12);
+
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    border-radius: 8px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =================================
+   GLOBAL TYPOGRAPHY - CAREERPILOT AI
+================================= */
+
+*,
+*::before,
+*::after {
+    font-family: 'Inter', sans-serif !important;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    margin: 0;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: 'Inter', sans-serif !important;
+}

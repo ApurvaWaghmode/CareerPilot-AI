@@ -1,0 +1,266 @@
+.dashboard-content {
+    padding: 30px 35px;
+    color: #ffffff;
+}
+
+.dashboard-welcome {
+    min-height: 235px;
+    padding: 35px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: linear-gradient(120deg, #392638, #292329);
+    border: 1px solid #594259;
+    border-radius: 18px;
+
+    h1 {
+        font-size: 30px;
+        margin: 10px 0;
+    }
+
+    p {
+        color: #c8bac8;
+        font-size: 14px;
+        line-height: 1.7;
+        max-width: 550px;
+    }
+}
+
+.welcome-label {
+    color: #df91d8 !important;
+    font-size: 11px !important;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.welcome-decoration {
+    font-size: 100px;
+    color: #c04ac0;
+    opacity: 0.6;
+}
+
+.primary-dashboard-btn {
+    margin-top: 15px;
+    padding: 13px 20px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: linear-gradient(135deg, #8b008b, #c04ac0);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 7px 20px rgba(139, 0, 139, 0.3);
+    }
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.stat-card {
+    padding: 23px;
+    border-radius: 14px;
+
+    background: #292529;
+    border: 1px solid #494049;
+
+    .stat-icon {
+        font-size: 23px;
+        color: #d36acb;
+    }
+
+    p {
+        color: #b9adb9;
+        font-size: 13px;
+    }
+
+    h2 {
+        font-size: 27px;
+        margin: 8px 0;
+    }
+
+    span {
+        color: #958795;
+        font-size: 12px;
+    }
+}
+
+.dashboard-section {
+    padding: 25px;
+    background: #292529;
+    border: 1px solid #494049;
+    border-radius: 15px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+
+    h2 {
+        font-size: 19px;
+        margin: 0 0 6px;
+    }
+
+    p {
+        color: #b9adb9;
+        font-size: 12px;
+        margin: 0;
+    }
+}
+
+.view-all-btn {
+    border: none;
+    background: transparent;
+    color: #d98bd4;
+    cursor: pointer;
+}
+
+.empty-reports {
+    text-align: center;
+    padding: 40px 15px;
+
+    > div {
+        font-size: 40px;
+        color: #c04ac0;
+    }
+
+    h3 {
+        margin: 12px 0;
+    }
+
+    p {
+        color: #b9adb9;
+        font-size: 13px;
+    }
+}
+
+.recent-report-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.recent-report-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 15px;
+    border: 1px solid #494049;
+    border-radius: 11px;
+    background: #302930;
+
+    .report-file-icon {
+        font-size: 23px;
+        color: #d36acb;
+    }
+
+    .recent-report-info {
+        flex: 1;
+        min-width: 0;
+
+        h3 {
+            font-size: 14px;
+            margin: 0 0 6px;
+            overflow-wrap: anywhere;
+        }
+
+        p {
+            color: #b9adb9;
+            font-size: 11px;
+            margin: 0;
+        }
+    }
+
+    .recent-report-score {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+
+        strong {
+            color: #e09bdb;
+            font-size: 18px;
+        }
+
+        span {
+            color: #958795;
+            font-size: 10px;
+        }
+    }
+
+    button {
+        background: transparent;
+        border: 1px solid #8b4b85;
+        color: #e0a0df;
+        border-radius: 7px;
+        padding: 9px 12px;
+        cursor: pointer;
+
+        &:hover {
+            background: rgba(139, 0, 139, 0.16);
+        }
+    }
+}
+
+.dashboard-message {
+    color: #b9adb9;
+    text-align: center;
+    padding: 30px;
+}
+
+@media (max-width: 900px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-content {
+        padding: 20px 15px;
+    }
+
+    .dashboard-welcome {
+        padding: 22px;
+        min-height: auto;
+
+        h1 {
+            font-size: 22px;
+        }
+    }
+
+    .welcome-decoration {
+        display: none;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-section {
+        padding: 17px;
+    }
+
+    .recent-report-card {
+        flex-wrap: wrap;
+
+        button {
+            width: 100%;
+        }
+    }
+}

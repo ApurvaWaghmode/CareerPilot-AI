@@ -1,0 +1,347 @@
+/* ========================================
+   CAREERPILOT AI - GENERATE REPORT
+======================================== */
+
+.interview-home {
+    width: 100%;
+    min-height: 100vh;
+    padding: 15px 0 35px;
+
+    box-sizing: border-box;
+
+    background: transparent;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+/* ========================================
+   HERO SECTION
+======================================== */
+
+.interview-home .hero-section {
+    width: 100%;
+    max-width: 900px;
+
+    margin: 0 auto 40px;
+
+    text-align: center;
+
+    h1 {
+        font-size: clamp(30px, 4vw, 44px);
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 15px;
+
+        span {
+            background: linear-gradient(
+                90deg,
+                #d36acb,
+                #a83caa
+            );
+
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+    }
+
+    p {
+        max-width: 650px;
+        margin: 15px auto;
+
+        color: #b9adb9;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+}
+
+/* ========================================
+   REPORT SECTION
+======================================== */
+
+.interview-home .report-section {
+    display: block;
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+}
+
+.interview-home .section-heading {
+    margin-bottom: 25px;
+
+    h2 {
+        color: #ffffff;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    p {
+        color: #b9adb9;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+}
+
+/* ========================================
+   FORM GRID
+======================================== */
+
+.interview-home .form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+    width: 100%;
+}
+
+/* ========================================
+   FORM CARDS
+======================================== */
+
+.interview-home .form-card {
+    min-width: 0;
+
+    padding: 25px;
+    box-sizing: border-box;
+
+    background: #292529;
+    border: 1px solid #494049;
+    border-radius: 14px;
+
+    label {
+        display: block;
+
+        color: #f0e5f0;
+        font-size: 14px;
+        font-weight: 600;
+
+        margin-bottom: 13px;
+    }
+
+    textarea {
+        display: block;
+        width: 100%;
+        min-height: 220px;
+
+        padding: 15px;
+        box-sizing: border-box;
+
+        background: #1e1b1e;
+        color: #ffffff;
+
+        border: 1px solid #514052;
+        border-radius: 10px;
+
+        font-size: 13px;
+        font-family: inherit;
+        line-height: 1.6;
+
+        resize: vertical;
+        outline: none;
+
+        transition: 0.3s;
+
+        &::placeholder {
+            color: #827582;
+        }
+
+        &:focus {
+            border-color: #c04ac0;
+
+            box-shadow: 0 0 0 3px
+                rgba(192, 74, 192, 0.10);
+        }
+    }
+
+    input[type="file"] {
+        display: block;
+        width: 100%;
+
+        padding: 13px;
+        box-sizing: border-box;
+
+        background: #1e1b1e;
+        color: #ffffff;
+
+        border: 1px solid #514052;
+        border-radius: 10px;
+
+        font-size: 12px;
+        cursor: pointer;
+
+        &:hover {
+            border-color: #c04ac0;
+        }
+    }
+
+    small {
+        display: block;
+
+        margin-top: 10px;
+
+        color: #958795;
+        font-size: 11px;
+    }
+}
+
+/* ========================================
+   UPLOAD GROUP
+======================================== */
+
+.interview-home .upload-group {
+    margin-bottom: 28px;
+}
+
+/* ========================================
+   ABOUT YOURSELF
+======================================== */
+
+.interview-home .description-group {
+    margin-top: 20px;
+
+    textarea {
+        min-height: 180px;
+    }
+}
+
+/* ========================================
+   ERROR MESSAGE
+======================================== */
+
+.interview-home .error-message {
+    text-align: center;
+
+    color: #ff8585;
+    font-size: 13px;
+
+    margin-top: 18px;
+}
+
+/* ========================================
+   GENERATE BUTTON
+======================================== */
+
+.interview-home .generate-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 30px auto 15px;
+    padding: 15px 30px;
+
+    background: linear-gradient(
+        135deg,
+        #8b008b,
+        #c04ac0
+    );
+
+    color: #ffffff;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.3s;
+
+    &:hover {
+        transform: translateY(-2px);
+
+        box-shadow: 0 8px 22px
+            rgba(192, 74, 192, 0.25);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+}
+
+/* ========================================
+   PRIVACY NOTE
+======================================== */
+
+.interview-home .privacy-note {
+    text-align: center;
+
+    color: #958795;
+    font-size: 11px;
+
+    line-height: 1.6;
+    margin-top: 18px;
+}
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .interview-home .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+    .interview-home {
+        padding: 15px 0 25px;
+    }
+
+    .interview-home .hero-section {
+        margin-bottom: 30px;
+
+        h1 {
+            font-size: 30px;
+        }
+
+        p {
+            font-size: 13px;
+        }
+    }
+
+    .interview-home .section-heading {
+
+        h2 {
+            font-size: 21px;
+        }
+
+        p {
+            font-size: 12px;
+        }
+    }
+
+    .interview-home .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .interview-home .form-card {
+        padding: 18px;
+
+        textarea {
+            min-height: 180px;
+        }
+    }
+
+    .interview-home .generate-btn {
+        width: 100%;
+        padding: 15px;
+        font-size: 13px;
+    }
+
+    .interview-home .privacy-note {
+        font-size: 10px;
+    }
+}
