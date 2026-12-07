@@ -31,9 +31,15 @@ async function startServer() {
     try {
         await connectToDb();
 
+        app.get("/", (req, res) => {
+        res.send("CareerPilot AI Backend is running!");
+    });
+
         app.listen(port, () => {
             console.log(`App is listening on port ${port}`);
         });
+
+
     } catch (error) {
         console.error("Server startup failed:", error);
         process.exit(1);
