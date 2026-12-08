@@ -8,12 +8,15 @@ app.use(express.urlencoded({ extended: true }));
 
 // Parse cookies from incoming requests
 app.use(cookieParser());
+//cros 
 app.use(cors({
     origin: [
         "http://localhost:5173",
         process.env.FRONTEND_URL
-    ],
-    credentials: true
+    ].filter(Boolean),
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
 const authRouter = require("./routes/auth.routes.js");
